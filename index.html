@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meta de Excelencia en la Producción de Guisos - Programa de Seguimiento</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .header h1 {
+            color: #2c3e50;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .central-goal {
+            background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+            text-align: center;
+            font-size: 1.2rem;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .progress-overview {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .progress-card {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .progress-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .progress-circle {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: white;
+        }
+
+        .steps-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .step-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .step-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(0,0,0,0.15);
+        }
+
+        .step-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f1f2f6;
+        }
+
+        .step-number {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 15px;
+        }
+
+        .step-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .step-content {
+            line-height: 1.6;
+        }
+
+        .step-content ul {
+            margin: 15px 0;
+            padding-left: 20px;
+        }
+
+        .step-content li {
+            margin: 8px 0;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e9ecef;
+            border-radius: 4px;
+            margin: 15px 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            border-radius: 4px;
+            transition: width 0.5s ease;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .btn-success {
+            background: linear-gradient(45deg, #2ed573, #1e90ff);
+            color: white;
+        }
+
+        .btn-warning {
+            background: linear-gradient(45deg, #ffa726, #ff7043);
+            color: white;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .monthly-plan {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 30px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+
+        .month-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .month-tab {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 25px;
+            background: #f1f2f6;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .month-tab.active {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .month-content {
+            display: none;
+        }
+
+        .month-content.active {
+            display: block;
+        }
+
+        .task-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 10px 0;
+            border-left: 4px solid #667eea;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .task-completed {
+            background: #d4edda;
+            border-left-color: #28a745;
+        }
+
+        .checkbox {
+            width: 20px;
+            height: 20px;
+            margin-right: 10px;
+        }
+
+        .notes-section {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 30px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+
+        .notes-textarea {
+            width: 100%;
+            min-height: 120px;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            padding: 15px;
+            font-family: inherit;
+            font-size: 1rem;
+            resize: vertical;
+        }
+
+        .notes-textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        @media (max-width: 768px) {
+            .steps-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .month-tabs {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎯 Meta de Excelencia en la Producción de Guisos</h1>
+            <div class="central-goal">
+                "El personal de cárnicos elaborará los guisos tan ricos, tan sabrosos, con cariño, con amor, de tal manera que sientan que lo va a probar la familia con la que se sienta en la mesa"
+            </div>
+        </div>
+
+        <div class="progress-overview">
+            <div class="progress-card">
+                <div class="progress-circle" style="background: linear-gradient(45deg, #2ed573, #1e90ff);">
+                    <span id="overall-progress">0%</span>
+                </div>
+                <h3>Progreso General</h3>
+            </div>
+            <div class="progress-card">
+                <div class="progress-circle" style="background: linear-gradient(45deg, #ffa726, #ff7043);">
+                    <span id="tasks-completed">0</span>
+                </div>
+                <h3>Tareas Completadas</h3>
+            </div>
+            <div class="progress-card">
+                <div class="progress-circle" style="background: linear-gradient(45deg, #667eea, #764ba2);">
+                    <span id="days-active">0</span>
+                </div>
+                <h3>Días Activos</h3>
+            </div>
+        </div>
+
+        <div class="steps-container">
+            <div class="step-card">
+                <div class="step-header">
+                    <div class="step-number">1</div>
+                    <div class="step-title">Tu Deseo Genuino</div>
+                </div>
+                <div class="step-content">
+                    <p><strong>Meta Principal:</strong> Lograr que el personal elabore guisos cárnicos como si los comensales fuesen su núcleo familiar.</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 0%" data-step="1"></div>
+                    </div>
+                    <div class="action-buttons">
+                        <button class="btn btn-primary" onclick="updateProgress(1, 25)">Definido</button>
+                        <button class="btn btn-success" onclick="updateProgress(1, 100)">Completado</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step-card">
+                <div class="step-header">
+                    <div class="step-number">2</div>
+                    <div class="step-title">Posibilidad y Reto</div>
+                </div>
+                <div class="step-content">
+                    <p><strong>Es Posible Porque:</strong> Se cuenta con la infraestructura y los suministros necesarios.</p>
+                    <p><strong>Me Reta Por:</strong> La flojera, el conformismo y la falta de compromiso del personal.</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 0%" data-step="2"></div>
+                    </div>
+                    <div class="action-buttons">
+                        <button class="btn btn-primary" onclick="updateProgress(2, 50)">Analizado</button>
+                        <button class="btn btn-success" onclick="updateProgress(2, 100)">Estrategia Lista</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step-card">
+                <div class="step-header">
+                    <div class="step-number">3</div>
+                    <div class="step-title">La Meta Escrita con Pasión</div>
+                </div>
+                <div class="step-content">
+                    <p>Este es el nodo central que impulsa toda la estrategia. La declaración ya está definida y es el corazón de todo el programa.</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 100%" data-step="3"></div>
+                    </div>
+                    <div class="action-buttons">
+                        <button class="btn btn-success" onclick="updateProgress(3, 100)">✓ Completado</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step-card">
+                <div class="step-header">
+                    <div class="step-number">4</div>
+                    <div class="step-title">Las 10 Razones del Deseo</div>
+                </div>
+                <div class="step-content">
+                    <ul>
+                        <li>Incrementar las ventas</li>
+                        <li>Crear conexión con los consumidores</li>
+                        <li>Tener seguridad (Inocuidad) en los productos</li>
+                        <li>Fomentar el trabajo en equipo</li>
+                        <li>Lograr el compromiso de todo el personal</li>
+                    </ul>
+                    <p><em>Y 5 razones más...</em></p>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 0%" data-step="4"></div>
+                    </div>
+                    <div class="action-buttons">
+                        <button class="btn btn-primary" onclick="updateProgress(4, 30)">Revisadas</button>
+                        <button class="btn btn-warning" onclick="updateProgress(4, 70)">Comunicadas</button>
+                        <button class="btn btn-success" onclick="updateProgress(4, 100)">Interiorizadas</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step-card">
+                <div class="step-header">
+                    <div class="step-number">5</div>
+                    <div class="step-title">Tu Punto de Partida</div>
+                </div>
+                <div class="step-content">
+                    <p><strong>Fortalezas:</strong> Paciencia, persistencia, compromiso y enfoque.</p>
+                    <p><strong>A Mejorar:</strong> Comunicación asertiva, planificación, diálogo efectivo.</p>
+                    <p><strong>Apoyo:</strong> Personal de operación, producción y auxiliares clave.</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 0%" data-step="5"></div>
+                    </div>
+                    <div class="action-buttons">
+                        <button class="btn btn-primary" onclick="updateProgress(5, 40)">Autoevaluado</button>
+                        <button class="btn btn-success" onclick="updateProgress(5, 100)">Plan de Mejora</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step-card">
+                <div class="step-header">
+                    <div class="step-number">6</div>
+                    <div class="step-title">Plan de Acción "Cocinando con Corazón"</div>
+                </div>
+                <div class="step-content">
+                    <p>Plan detallado a 1 año dividido en fases mensuales con metas específicas.</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 0%" data-step="6"></div>
+                    </div>
+                    <div class="action-buttons">
+                        <button class="btn btn-primary" onclick="updateProgress(6, 20)">Mes 1</button>
+                        <button class="btn btn-primary" onclick="updateProgress(6, 40)">Mes 2</button>
+                        <button class="btn btn-primary" onclick="updateProgress(6, 60)">Mes 3</button>
+                        <button class="btn btn-success" onclick="updateProgress(6, 100)">Trimestre 1</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="monthly-plan">
+            <h2>📅 Plan Mensual Detallado</h2>
+            <div class="month-tabs">
+                <button class="month-tab active" onclick="showMonth(1)">Mes 1</button>
+                <button class="month-tab" onclick="showMonth(2)">Mes 2</button>
+                <button class="month-tab" onclick="showMonth(3)">Mes 3</button>
+                <button class="month-tab" onclick="showMonth(4)">Mes 4-6</button>
+                <button class="month-tab" onclick="showMonth(5)">Mes 7-12</button>
+            </div>
+
+            <div class="month-content active" id="month-1">
+                <h3>Mes 1: Diagnóstico y Comunicación</h3>
+                <div class="task-item">
+                    <div>
+                        <input type="checkbox" class="checkbox" onchange="toggleTask(this)">
+                        <strong>Semana 1:</strong> Reunión de lanzamiento con todo el equipo
+                    </div>
+                </div>
+                <div class="task-item">
+                    <div>
+                        <input type="checkbox" class="checkbox" onchange="toggleTask(this)">
+                        <strong>Semana 2:</strong> Entrevistas 1 a 1 para escuchar a todos
+                    </div>
+                </div>
+                <div class="task-item">
+                    <div>
+                        <input type="checkbox" class="checkbox" onchange="toggleTask(this)">
+                        <strong>Semana 3:</strong> Definir y comunicar nuevos KPIs de "calidad y cariño"
+                    </div>
+                </div>
+                <div class="task-item">
+                    <div>
+                        <input type="checkbox" class="checkbox" onchange="toggleTask(this)">
+                        <strong>Semana 4:</strong> Primera medición de KPIs
+                    </div>
+                </div>
+                <div class="task-item">
+                    <div>
+                        <input type="checkbox" class="checkbox" onchange="toggleTask(this)">
+                        <strong>Meta Diaria:</strong> Saludar a cada miembro por su nombre
+                    </div>
+                </div>
+            </div>
+
+            <div class="month-content" id="month-2">
+                <h3>Mes 2: Estándares y Técnica</h3>
+                <div class="task-item">
+                    <div>
+                        <input type="checkbox" class="checkbox" onchange="toggleTask(this)">
+                        <strong>Semana 1:</strong> Taller "El Sabor Ideal" para receta A
+                    </div>
+                </div>
+                <div class="task-item">
+                    <div>
+                        <input type="checkbox" class="checkbox" onchange="toggleTask(this)">
+                        <strong>Semana 2:</strong> Taller para receta B
+                    </div>
+                </div>
+                <div class="task-item">
+                    <div>
+                        <input type="checkbox" class="checkbox" onchange="toggleTask(this)">
+                        <strong>Semana 3:</strong> Sesiones de degustación a ciegas
+                    </div>
+                </div>
+                <div class="task-item">
+                    <div>
+                        <input type="checkbox" class="checkbox" onchange="toggleTask(this)">
+                        <strong>Semana 4:</strong> Implementar checklists visuales de calidad
+                    </div>
+                </div>
+            </div>
+
+            <div class="month-content" id="month-3">
+                <h3>Mes 3: Consolidación de Hábitos</h3>
+                <div class="task-item">
+                    <div>
+                        <input type="checkbox" class="checkbox" onchange="toggleTask(this)">
+                        Evaluación de progreso del trimestre
+                    </div>
+                </div>
+                <div class="task-item">
+                    <div>
+                        <input type="checkbox" class="checkbox" onchange="toggleTask(this)">
+                        Ajustes en procesos según feedback
+                    </div>
+                </div>
+                <div class="task-item">
+                    <div>
+                        <input type="checkbox" class="checkbox" onchange="toggleTask(this)">
+                        Reconocimiento a mejores desempeños
+                    </div>
+                </div>
+            </div>
+
+            <div class="month-content" id="month-4">
+                <h3>Meses 4-6: Fase de Crecimiento</h3>
+                <div class="task-item">
+                    <div>
+                        <input type="checkbox" class="checkbox" onchange="toggleTask(this)">
+                        Implementación de mejoras continuas
+                    </div>
+                </div>
+                <div class="task-item">
+                    <div>
+                        <input type="checkbox" class="checkbox" onchange="toggleTask(this)">
+                        Medición de satisfacción del cliente
+                    </div>
+                </div>
+                <div class="task-item">
+                    <div>
+                        <input type="checkbox" class="checkbox" onchange="toggleTask(this)">
+                        Expansión a nuevas recetas
+                    </div>
+                </div>
+            </div>
+
+            <div class="month-content" id="month-5">
+                <h3>Meses 7-12: Fase de Excelencia</h3>
+                <div class="task-item">
+                    <div>
+                        <input type="checkbox" class="checkbox" onchange="toggleTask(this)">
+                        Cultura de excelencia completamente establecida
+                    </div>
+                </div>
+                <div class="task-item">
+                    <div>
+                        <input type="checkbox" class="checkbox" onchange="toggleTask(this)">
+                        Sistema de mentorías internas
+                    </div>
+                </div>
+                <div class="task-item">
+                    <div>
+                        <input type="checkbox" class="checkbox" onchange="toggleTask(this)">
+                        Evaluación anual y planificación del siguiente año
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="notes-section">
+            <h2>📝 Notas y Reflexiones</h2>
+            <textarea class="notes-textarea" placeholder="Escribe aquí tus observaciones, logros, desafíos y reflexiones sobre el progreso hacia la meta..." id="notes"></textarea>
+            <div style="margin-top: 15px;">
+                <button class="btn btn-primary" onclick="saveNotes()">💾 Guardar Notas</button>
+                <button class="btn btn-warning" onclick="exportProgress()">📊 Exportar Progreso</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Datos del programa
+        let programData = {
+            steps: [0, 0, 100, 0, 0, 0], // Progreso de cada paso
+            tasks: [],
+            notes: '',
+            startDate: new Date().toISOString().split('T')[0],
+            daysActive: 0
+        };
+
+        // Cargar datos guardados
+        function loadData() {
+            const saved = localStorage.getItem('stewProductionExcellenceProgram');
+            if (saved) {
+                programData = { ...programData, ...JSON.parse(saved) };
+                updateDisplay();
+            }
+        }
+
+        // Guardar datos
+        function saveData() {
+            localStorage.setItem('stewProductionExcellenceProgram', JSON.stringify(programData));
+        }
+
+        // Actualizar progreso de un paso
+        function updateProgress(step, percentage) {
+            programData.steps[step - 1] = percentage;
+            updateDisplay();
+            saveData();
+            
+            // Animación de feedback
+            const progressBar = document.querySelector(`[data-step="${step}"]`);
+            progressBar.style.width = percentage + '%';
+            
+            // Mostrar mensaje de éxito
+            showSuccessMessage(`¡Paso ${step} actualizado al ${percentage}%!`);
+        }
+
+        // Actualizar visualización
+        function updateDisplay() {
+            // Progreso general
+            const overallProgress = Math.round(programData.steps.reduce((a, b) => a + b, 0) / programData.steps.length);
+            document.getElementById('overall-progress').textContent = overallProgress + '%';
+            
+            // Tareas completadas
+            const completedTasks = document.querySelectorAll('.task-item input:checked').length;
+            document.getElementById('tasks-completed').textContent = completedTasks;
+            
+            // Días activos
+            const today = new Date();
+            const start = new Date(programData.startDate);
+            const daysActive = Math.floor((today - start) / (1000 * 60 * 60 * 24));
+            document.getElementById('days-active').textContent = daysActive;
+            
+            // Actualizar barras de progreso
+            programData.steps.forEach((progress, index) => {
+                const bar = document.querySelector(`[data-step="${index + 1}"]`);
+                if (bar) {
+                    bar.style.width = progress + '%';
+                }
+            });
+            
+            // Cargar notas
+            if (programData.notes) {
+                document.getElementById('notes').value = programData.notes;
+            }
+        }
+
+        // Cambiar mes en el plan
+        function showMonth(monthNumber) {
+            // Ocultar todos los contenidos
+            document.querySelectorAll('.month-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            // Remover clase active de todas las pestañas
+            document.querySelectorAll('.month-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Mostrar el mes seleccionado
+            document.getElementById(`month-${monthNumber}`).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        // Toggle de tareas
+        function toggleTask(checkbox) {
+            const taskItem = checkbox.closest('.task-item');
+            if (checkbox.checked) {
+                taskItem.classList.add('task-completed');
+                showSuccessMessage('¡Tarea completada! 🎉');
+            } else {
+                taskItem.classList.remove('task-completed');
+            }
+            updateDisplay();
+            saveData();
+        }
+
+        // Guardar notas
+        function saveNotes() {
+            programData.notes = document.getElementById('notes').value;
+            saveData();
+            showSuccessMessage('¡Notas guardadas correctamente!');
+        }
+
+        // Exportar progreso
+        function exportProgress() {
+            const overallProgress = Math.round(programData.steps.reduce((a, b) => a + b, 0) / programData.steps.length);
+            const completedTasks = document.querySelectorAll('.task-item input:checked').length;
+            
+            const report = `
+REPORTE DE PROGRESO - META DE EXCELENCIA EN LA PRODUCCIÓN DE GUISOS
+===================================================================
+
+Fecha: ${new Date().toLocaleDateString('es-ES')}
+Progreso General: ${overallProgress}%
+Tareas Completadas: ${completedTasks}
+
+PROGRESO POR PASOS:
+- Paso 1 (Deseo Genuino): ${programData.steps[0]}%
+- Paso 2 (Posibilidad y Reto): ${programData.steps[1]}%
+- Paso 3 (Meta con Pasión): ${programData.steps[2]}%
+- Paso 4 (10 Razones): ${programData.steps[3]}%
+- Paso 5 (Punto de Partida): ${programData.steps[4]}%
+- Paso 6 (Plan de Acción): ${programData.steps[5]}%
+
+NOTAS:
+${programData.notes || 'Sin notas registradas'}
+
+¡Sigue adelante hacia la excelencia culinaria! 🍳✨
+            `;
+            
+            // Crear y descargar archivo
+            const blob = new Blob([report], { type: 'text/plain' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `progreso_excelencia_guisos_${new Date().toISOString().split('T')[0]}.txt`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            window.URL.revokeObjectURL(url);
+            
+            showSuccessMessage('¡Reporte exportado exitosamente!');
+        }
+
+        // Mostrar mensaje de éxito
+        function showSuccessMessage(message) {
+            const messageDiv = document.createElement('div');
+            messageDiv.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: linear-gradient(45deg, #2ed573, #1e90ff);
+                color: white;
+                padding: 15px 25px;
+                border-radius: 10px;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+                z-index: 1000;
+                font-weight: bold;
+                animation: slideIn 0.3s ease;
+            `;
+            messageDiv.textContent = message;
+            
+            // Agregar animación CSS
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes slideIn {
+                    from { transform: translateX(100%); opacity: 0; }
+                    to { transform: translateX(0); opacity: 1; }
+                }
+            `;
+            document.head.appendChild(style);
+            
+            document.body.appendChild(messageDiv);
+            
+            setTimeout(() => {
+                messageDiv.remove();
+                style.remove();
+            }, 3000);
+        }
+
+        // Inicializar la aplicación
+        document.addEventListener('DOMContentLoaded', function() {
+            loadData();
+            updateDisplay();
+            
+            // Marcar el paso 3 como completado por defecto
+            updateProgress(3, 100);
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'96b0c62233e64458',t:'MTc1NDUwNjc5My4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
